@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harborline Supply Co. — Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-950: #0c1929;
+      --navy-900: #12263d;
+      --navy-800: #1a3554;
+      --navy-100: #e8eef5;
+      --navy-50: #f4f7fa;
+      --white: #ffffff;
+      --text: #1a2b3d;
+      --text-muted: #5c6d80;
+      --border: rgba(26, 53, 84, 0.12);
+      --shadow: 0 1px 2px rgba(12, 25, 41, 0.06), 0 8px 24px rgba(12, 25, 41, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, var(--navy-50) 0%, var(--white) 45%, var(--navy-100) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(0.75rem, 3vw, 1.125rem);
+      min-width: 0;
+    }
+
+    .header-logo {
+      flex-shrink: 0;
+      width: clamp(2.625rem, 8vw, 3.25rem);
+      height: clamp(2.625rem, 8vw, 3.25rem);
+      border-radius: 11px;
+      box-shadow:
+        0 1px 2px rgba(12, 25, 41, 0.08),
+        0 4px 14px rgba(12, 25, 41, 0.1);
+    }
+
+    .header-brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .header-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .header-title {
+      font-size: clamp(1.5rem, 4vw, 1.875rem);
+      font-weight: 700;
+      color: var(--navy-950);
+      letter-spacing: -0.02em;
+    }
+
+    .header-date-wrap {
+      text-align: right;
+    }
+
+    .header-date-label {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    #today-date {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    /* KPI cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.375rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy-800), var(--navy-900));
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .kpi-label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.375rem;
+    }
+
+    .kpi-value {
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--navy-950);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Section */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--navy-950);
+    }
+
+    .section-meta {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Table card */
+    .table-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .orders-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1rem 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--navy-50);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .toolbar-field-grow {
+      flex: 1 1 220px;
+    }
+
+    .toolbar-field-narrow {
+      flex: 0 1 180px;
+    }
+
+    .toolbar-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy-800);
+    }
+
+    .toolbar-input,
+    .toolbar-select {
+      font-family: inherit;
+      font-size: 0.875rem;
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .toolbar-input::placeholder {
+      color: #8a96a8;
+    }
+
+    .toolbar-input:focus,
+    .toolbar-select:focus {
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 3px rgba(26, 53, 84, 0.15);
+    }
+
+    .toolbar-select {
+      cursor: pointer;
+      appearance: auto;
+      padding-right: 0.5rem;
+    }
+
+    .orders-empty {
+      text-align: center;
+      padding: 2.25rem 1.25rem !important;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    thead {
+      background: var(--navy-950);
+      color: var(--white);
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.875rem 1.25rem;
+      white-space: nowrap;
+    }
+
+    th:last-child {
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--navy-50);
+    }
+
+    td {
+      padding: 0.95rem 1.25rem;
+      vertical-align: middle;
+      color: var(--text);
+    }
+
+    td:last-child {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .td-strong {
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .td-money {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy-950);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.625rem;
+      border-radius: 999px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-progress {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-completed {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-overdue {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .badge-default {
+      background: var(--navy-100);
+      color: var(--navy-800);
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-brand">
+        <svg
+          class="header-logo"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect width="48" height="48" rx="11" fill="#12263d" />
+          <path
+            d="M11 31.5 L24 15.8 L37 31.5"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="2.15"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M15 31.5v8.8M24 31.5v8.8M33 31.5v8.8"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M7.5 40.25c5-3.85 11-3.85 16 0s11 3.85 16 0"
+            fill="none"
+            stroke="#e8eef5"
+            stroke-width="1.85"
+            stroke-linecap="round"
+          />
+          <path
+            d="M11.5 36.85c5-3 11-3 16 0s11 3 16 0"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            opacity="0.92"
+          />
+        </svg>
+        <div class="header-brand-text">
+          <span class="header-eyebrow">Operations</span>
+          <h1 class="header-title">Harborline Supply Co.</h1>
+        </div>
+      </div>
+      <div class="header-date-wrap">
+        <div class="header-date-label">Today</div>
+        <div id="today-date"></div>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Key performance indicators">
+      <article class="kpi-card">
+        <div class="kpi-label">Total orders</div>
+        <div class="kpi-value" id="kpi-orders">—</div>
+        <div class="kpi-hint" id="kpi-orders-hint">Loading…</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Revenue this month</div>
+        <div class="kpi-value" id="kpi-revenue">—</div>
+        <div class="kpi-hint" id="kpi-revenue-hint">Recognized •</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Outstanding invoices</div>
+        <div class="kpi-value" id="kpi-invoices">—</div>
+        <div class="kpi-hint" id="kpi-invoices-hint">Loading…</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Active customers</div>
+        <div class="kpi-value" id="kpi-customers">—</div>
+        <div class="kpi-hint" id="kpi-customers-hint">Ordered in last 90 days</div>
+      </article>
+    </section>
+
+    <section aria-labelledby="orders-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="orders-heading">Recent orders</h2>
+        <span class="section-meta" id="orders-count-meta"></span>
+      </div>
+      <div class="table-card">
+        <div class="orders-toolbar" role="search">
+          <div class="toolbar-field toolbar-field-grow">
+            <label class="toolbar-label" for="order-search">Search</label>
+            <input
+              type="search"
+              id="order-search"
+              class="toolbar-input"
+              placeholder="Order #, customer, product, amount…"
+              autocomplete="off"
+            />
+          </div>
+          <div class="toolbar-field toolbar-field-narrow">
+            <label class="toolbar-label" for="order-status">Status</label>
+            <select id="order-status" class="toolbar-select">
+              <option value="">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Overdue">Overdue</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Product / service</th>
+                <th>Value</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">Live data from Supabase. Restrict access with Row Level Security on the orders table.</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script>
+    (function () {
+      const SUPABASE_URL = "https://bhtuxfvnvcjivkuhubfr.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJodHV4ZnZudmNqaXZrdWh1YmZyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyNjk3NzksImV4cCI6MjA5Mzg0NTc3OX0.aya7us9oNmFPbxqPAN2-yv5xBFi24SB1ND7bHdfw2gI";
+
+      const fmtDate = new Intl.DateTimeFormat("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+      const today = new Date();
+      document.getElementById("today-date").textContent = fmtDate.format(today);
+      const monthName = new Intl.DateTimeFormat("en-US", { month: "long" }).format(today);
+      document.getElementById("kpi-revenue-hint").textContent =
+        "Recognized • " + monthName;
+
+      const badgeClass = {
+        Pending: "badge-pending",
+        "In Progress": "badge-progress",
+        Completed: "badge-completed",
+        Overdue: "badge-overdue",
+      };
+
+      const money = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 2,
+      });
+
+      const shortDate = new Intl.DateTimeFormat("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function firstDefined(row, keys) {
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          if (Object.prototype.hasOwnProperty.call(row, k)) {
+            const v = row[k];
+            if (v !== undefined && v !== null && v !== "") return v;
+          }
+        }
+        return undefined;
+      }
+
+      function toNumber(v) {
+        const n = Number(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function parseOrderDate(raw) {
+        if (raw === undefined || raw === null || raw === "") return null;
+        const d = new Date(raw);
+        return Number.isNaN(d.getTime()) ? null : d;
+      }
+
+      function canonicalStatus(raw) {
+        const orig = String(raw == null ? "" : raw).trim();
+        const s = orig.toLowerCase();
+        if (!s) return "Unknown";
+
+        if (
+          s === "pending" ||
+          s === "draft" ||
+          s === "awaiting payment"
+        ) {
+          return "Pending";
+        }
+        if (
+          s === "in progress" ||
+          s === "in_progress" ||
+          s === "in-progress" ||
+          s === "processing"
+        ) {
+          return "In Progress";
+        }
+        if (
+          s === "completed" ||
+          s === "complete" ||
+          s === "paid" ||
+          s === "fulfilled" ||
+          s === "closed"
+        ) {
+          return "Completed";
+        }
+        if (s === "overdue" || s === "past due") return "Overdue";
+
+        if (s.includes("overdue")) return "Overdue";
+        if (s.includes("pending")) return "Pending";
+        if (s.includes("progress")) return "In Progress";
+        if (
+          (s.includes("completed") || /\bcomplete\b/.test(s)) &&
+          !s.includes("incomplete")
+        ) {
+          return "Completed";
+        }
+
+        return orig || "Unknown";
+      }
+
+      function normalizeRow(row) {
+        const orderId = firstDefined(row, [
+          "order_number",
+          "order_no",
+          "order_id",
+          "OrderNumber",
+          "Order #",
+          "order#",
+          "id",
+        ]);
+        const customer = firstDefined(row, [
+          "customer",
+          "customer_name",
+          "Customer",
+          "CustomerName",
+          "client",
+          "company",
+        ]);
+        const product = firstDefined(row, [
+          "product",
+          "product_service",
+          "Product",
+          "description",
+          "item",
+          "line_item",
+          "service",
+        ]);
+        const valueRaw = firstDefined(row, [
+          "value",
+          "amount",
+          "total",
+          "price",
+          "order_total",
+          "Value",
+        ]);
+        const statusRaw = firstDefined(row, ["status", "Status", "order_status"]);
+        const dateRaw = firstDefined(row, [
+          "date",
+          "order_date",
+          "OrderDate",
+          "created_at",
+          "ordered_at",
+          "placed_at",
+        ]);
+
+        const sortDate = parseOrderDate(dateRaw);
+        const dateIso =
+          sortDate != null
+            ? sortDate.toISOString().slice(0, 10)
+            : "";
+
+        return {
+          id: orderId != null ? String(orderId) : "",
+          customer: customer != null ? String(customer) : "",
+          product: product != null ? String(product) : "",
+          value: toNumber(valueRaw),
+          status: canonicalStatus(statusRaw),
+          date: dateIso,
+          sortDate: sortDate,
+        };
+      }
+
+      function badgeClassFor(status) {
+        return badgeClass[status] || "badge-default";
+      }
+
+      function rebuildStatusOptions(orders) {
+        const seen = {};
+        const list = [];
+        for (let i = 0; i < orders.length; i++) {
+          const s = orders[i].status;
+          if (s && !seen[s]) {
+            seen[s] = true;
+            list.push(s);
+          }
+        }
+        list.sort(function (a, b) {
+          return a.localeCompare(b);
+        });
+        const opts = ['<option value="">All statuses</option>'];
+        for (let j = 0; j < list.length; j++) {
+          const s = list[j];
+          const esc = escapeHtml(s);
+          opts.push('<option value="' + esc.replace(/"/g, "&quot;") + '">' + esc + "</option>");
+        }
+        statusSelect.innerHTML = opts.join("");
+      }
+
+      function computeKpis(orders) {
+        const y = today.getFullYear();
+        const m = today.getMonth();
+        const msPerDay = 86400000;
+        const cutoff = today.getTime() - 90 * msPerDay;
+
+        let revenueMonth = 0;
+        let outstanding = 0;
+        let openCount = 0;
+        const activeCustomers = {};
+
+        for (let i = 0; i < orders.length; i++) {
+          const o = orders[i];
+          const d = o.sortDate;
+
+          if (o.status === "Completed" && d && d.getFullYear() === y && d.getMonth() === m) {
+            revenueMonth += o.value;
+          }
+
+          if (o.status !== "Completed") {
+            outstanding += o.value;
+            openCount += 1;
+          }
+
+          if (d && d.getTime() >= cutoff && o.customer) {
+            activeCustomers[o.customer.trim().toLowerCase()] = o.customer.trim();
+          }
+        }
+
+        const activeCount = Object.keys(activeCustomers).length;
+
+        document.getElementById("kpi-orders").textContent = String(orders.length);
+        document.getElementById("kpi-orders-hint").textContent =
+          orders.length === 1 ? "1 order in database" : orders.length + " orders in database";
+
+        document.getElementById("kpi-revenue").textContent = money.format(revenueMonth);
+
+        document.getElementById("kpi-invoices").textContent = money.format(outstanding);
+        document.getElementById("kpi-invoices-hint").textContent =
+          openCount === 1 ? "1 open / unpaid order" : openCount + " open / unpaid orders";
+
+        document.getElementById("kpi-customers").textContent = String(activeCount);
+      }
+
+      const tbody = document.getElementById("orders-body");
+      const searchInput = document.getElementById("order-search");
+      const statusSelect = document.getElementById("order-status");
+      const countMeta = document.getElementById("orders-count-meta");
+
+      let orders = [];
+      let totalOrders = 0;
+
+      function orderRowHtml(o) {
+        const d =
+          o.sortDate != null
+            ? shortDate.format(o.sortDate)
+            : "—";
+        const id = escapeHtml(o.id || "—");
+        const customer = escapeHtml(o.customer);
+        const product = escapeHtml(o.product);
+        const status = escapeHtml(o.status);
+        const bc = badgeClassFor(o.status);
+        return (
+          "<tr>" +
+          '<td class="td-strong">' +
+          id +
+          "</td>" +
+          "<td>" +
+          customer +
+          "</td>" +
+          "<td>" +
+          product +
+          "</td>" +
+          '<td class="td-money">' +
+          money.format(o.value) +
+          "</td>" +
+          '<td><span class="badge ' +
+          bc +
+          '">' +
+          status +
+          "</span></td>" +
+          "<td>" +
+          escapeHtml(d) +
+          "</td>" +
+          "</tr>"
+        );
+      }
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        const status = statusSelect.value;
+
+        let filtered = orders;
+        if (status) {
+          filtered = filtered.filter(function (o) {
+            return o.status === status;
+          });
+        }
+        if (q) {
+          filtered = filtered.filter(function (o) {
+            const d =
+              o.sortDate != null ? shortDate.format(o.sortDate) : "";
+            const hay = [
+              o.id,
+              o.customer,
+              o.product,
+              o.status,
+              money.format(o.value),
+              String(o.value),
+              d,
+            ]
+              .join(" ")
+              .toLowerCase();
+            return hay.includes(q);
+          });
+        }
+
+        countMeta.textContent =
+          filtered.length === totalOrders
+            ? totalOrders + " orders"
+            : "Showing " + filtered.length + " of " + totalOrders + " orders";
+
+        if (filtered.length === 0) {
+          const emptyMsg =
+            totalOrders === 0
+              ? "No rows in your orders table yet."
+              : "No orders match your filters.";
+          tbody.innerHTML =
+            '<tr><td colspan="6" class="orders-empty">' + emptyMsg + "</td></tr>";
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(orderRowHtml).join("");
+      }
+
+      searchInput.addEventListener("input", applyFilters);
+      statusSelect.addEventListener("change", applyFilters);
+
+      function showFetchError(message) {
+        document.getElementById("kpi-orders").textContent = "—";
+        document.getElementById("kpi-revenue").textContent = "—";
+        document.getElementById("kpi-invoices").textContent = "—";
+        document.getElementById("kpi-customers").textContent = "—";
+        document.getElementById("kpi-orders-hint").textContent = "Could not load";
+        document.getElementById("kpi-invoices-hint").textContent = "Could not load";
+        countMeta.textContent = "0 orders";
+        tbody.innerHTML =
+          '<tr><td colspan="6" class="orders-empty">' +
+          escapeHtml(message) +
+          "</td></tr>";
+      }
+
+      async function loadOrders() {
+        const lib = window.supabase;
+        if (!lib || typeof lib.createClient !== "function") {
+          showFetchError("Supabase library failed to load. Check your network connection.");
+          return;
+        }
+
+        const client = lib.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data, error } = await client.from("orders").select("*");
+        if (error) {
+          console.log("Supabase orders fetch — error:", error);
+        } else {
+          console.log("Supabase orders fetch — data:", data);
+        }
+
+        if (error) {
+          showFetchError(error.message || "Could not load orders from Supabase.");
+          return;
+        }
+
+        const rows = Array.isArray(data) ? data : [];
+        orders = rows.map(normalizeRow);
+        orders.sort(function (a, b) {
+          const ta = a.sortDate ? a.sortDate.getTime() : 0;
+          const tb = b.sortDate ? b.sortDate.getTime() : 0;
+          return tb - ta;
+        });
+
+        totalOrders = orders.length;
+        rebuildStatusOptions(orders);
+        computeKpis(orders);
+        applyFilters();
+      }
+
+      loadOrders();
+    })();
+  </script>
+</body>
+</html>
